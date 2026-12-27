@@ -164,6 +164,34 @@ The GitHub Actions workflow is available at:
 The self-hosted runner was used for local demonstration.
 Deployment requires an active and configured runner.
 
+### Self-hosted Runner Security
+
+The CI/CD pipeline was successfully tested using a
+self-hosted Windows runner connected to Minikube.
+
+After successful testing, the personal laptop runner
+was removed for security reasons.
+
+Continuous Integration remains enabled by default.
+The deployment job is controlled by the ENABLE_CD
+repository variable.
+
+To enable automated deployment:
+
+1. Configure a secure self-hosted Windows runner
+   with access to the Kubernetes cluster.
+2. Navigate to Settings > Secrets and variables >
+   Actions > Variables.
+3. Create the repository variable ENABLE_CD
+   with the value true.
+
+When ENABLE_CD is not enabled, the deployment job
+is skipped while Docker image building and publishing
+continue normally.
+
+The successful CI/CD execution before runner removal
+is included in the project screenshots.
+
 ### Pipeline Execution
 
 ![GitHub Actions](screenshots/github-actions.png)
